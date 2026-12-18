@@ -139,7 +139,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
     <div class="form-group"><label class="form-label ua-text">Тема</label><label class="form-label en-text" style="display:none">Subject</label><input class="form-input" type="text" id="f-subject"></div>
     <div class="form-group"><label class="form-label ua-text">Повідомлення</label><label class="form-label en-text" style="display:none">Message</label><textarea class="form-textarea" id="f-message"></textarea></div>
     <button class="form-submit"><span class="ua-text">Надіслати повідомлення</span><span class="en-text" style="display:none">Send message</span></button>
-    <div class="support-alt"><span class="ua-text">Або напишіть напряму: </span><span class="en-text" style="display:none">Or write directly: </span><a href="mailto:vclick.email@gmail.com">vclick.email@gmail.com</a></div>
+    <div class="support-alt"><span class="ua-text">Або напишіть напряму: </span><span class="en-text" style="display:none">Or write directly: </span><a href="mailto:support@v-click.app">support@v-click.app</a></div>
   </div>
   <div class="form-success" id="form-success" style="display:none"><div class="icon">✅</div><p class="ua-text">Дякуємо! Ми відповімо якнайшвидше.</p><p class="en-text" style="display:none">Thank you! We will get back to you as soon as possible.</p></div>
 </div>
@@ -147,7 +147,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
 <footer>
   <div class="footer-logo"><a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none"><svg style="width:28px;height:28px;" viewBox="127 27 255 250" fill="none"><path d="M355.83 52.85L252.16 213.902L185.22 118.03" stroke="#5aabab" stroke-width="32.175" stroke-linecap="round" stroke-linejoin="round"/><path d="M363.188 126.39 L363.188 235.068 Q363.188 263.25 335.013 263.25 L169.309 263.25 Q141.133 263.25 141.133 235.068 L141.133 69.1332 Q141.133 40.9497 169.309 40.9497 L300 40.9497" stroke="#3C3C3C" stroke-width="26.325" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="footer-logo-text">click</span></a></div>
   <div class="footer-links-legal"><a href="/privacy" class="ua-text" style="font-size:13px;color:var(--muted);text-decoration:none">Конфіденційність</a><a href="/privacy" class="en-text" style="font-size:13px;color:var(--muted);text-decoration:none;display:none">Privacy Policy</a><span style="font-size:13px;color:var(--border);margin:0 8px">·</span><a href="/terms" class="ua-text" style="font-size:13px;color:var(--muted);text-decoration:none">Умови використання</a><a href="/terms" class="en-text" style="font-size:13px;color:var(--muted);text-decoration:none;display:none">Terms of Use</a></div>
-  <a href="mailto:vclick.email@gmail.com" style="font-size:13px;color:var(--muted);text-decoration:none;">vclick.email@gmail.com</a>
+  <a href="mailto:support@v-click.app" style="font-size:13px;color:var(--muted);text-decoration:none;">support@v-click.app</a>
   <div class="footer-copy">© 2025 Serhii Dobrozhanskyi</div>
 </footer>
 <script>
@@ -184,7 +184,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
     var l=localStorage.getItem('vclick_lang')||'ua';
     if(!name||!email||!msg){alert(l==='ua'?'Будь ласка, заповніть всі поля.':'Please fill in all fields.');return;}
     var subj=document.getElementById('f-subject').value||'V-click Support';
-    window.location.href='mailto:vclick.email@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('Name: '+name+'\n\n'+msg);
+    window.location.href='mailto:support@v-click.app?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('Name: '+name+'\n\n'+msg);
     document.getElementById('support-form-wrap').style.display='none';
     document.getElementById('form-success').style.display='block';
   }
