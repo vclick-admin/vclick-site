@@ -69,20 +69,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .doc-contact p{font-size:15px;color:var(--text);margin-bottom:8px}
 .doc-contact a{color:var(--teal);text-decoration:none}
 .support-page{max-width:600px;margin:0 auto;padding:80px 40px}
-.support-intro{font-size:16px;color:var(--muted);margin-bottom:48px;line-height:1.8}
-.form-group{margin-bottom:24px}
-.form-label{display:block;font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px}
-.form-input,.form-textarea{width:100%;background:white;border:1px solid var(--border);border-radius:12px;padding:14px 18px;font-family:'Outfit','Manrope',sans-serif;font-size:15px;font-weight:300;color:var(--text);outline:none;transition:all 0.2s}
-.form-input:focus,.form-textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(90,171,171,0.12)}
-.form-textarea{height:150px;resize:vertical}
-.form-input::placeholder,.form-textarea::placeholder{color:#bbb}
-.form-submit{width:100%;background:var(--teal);color:white;border:none;border-radius:50px;padding:16px;font-family:'Outfit','Manrope',sans-serif;font-size:16px;font-weight:500;cursor:pointer;transition:all 0.2s;margin-top:8px}
-.form-submit:hover{background:var(--teal-dark);box-shadow:0 8px 24px rgba(90,171,171,0.3)}
-.support-alt{margin-top:32px;padding:20px 24px;background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.support-intro{font-size:16px;color:var(--muted);margin-bottom:16px;line-height:1.8}
+.support-tip{font-size:15px;color:var(--muted);margin-bottom:36px;line-height:1.7}
+.support-address{margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.support-address a{color:var(--teal);text-decoration:none}
+.copy-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-family:'Outfit','Manrope',sans-serif;font-size:13px;color:var(--teal-dark);cursor:pointer;transition:all 0.2s}
+.copy-btn:hover{border-color:var(--teal);background:var(--teal-light)}
+.support-alt{margin-top:40px;padding:20px 24px;background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.support-alt p{margin-bottom:8px}
+.support-alt p:last-child{margin-bottom:0}
 .support-alt a{color:var(--teal);text-decoration:none}
-.form-success{display:none;text-align:center;padding:40px;background:var(--teal-light);border-radius:16px;margin-top:24px}
-.form-success .icon{font-size:40px;margin-bottom:12px}
-.form-success p{color:var(--teal-dark);font-size:16px}
 footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 80px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .footer-logo{display:flex;align-items:center;gap:8px}
 .footer-logo-text{font-family:'Outfit';font-weight:300;font-size:18px;color:var(--text)}
@@ -127,28 +123,29 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
 </div>
 <div style="padding-top:64px;min-height:100vh;">
 <div class="support-page">
-  <div class="doc-eyebrow ua-text">Зворотній зв'язок</div>
+  <div class="doc-eyebrow ua-text">Зворотний зв'язок</div>
   <div class="doc-eyebrow en-text" style="display:none">Get in touch</div>
   <h1 class="doc-title ua-text">Підтримка</h1>
   <h1 class="doc-title en-text" style="display:none">Support</h1>
-  <p class="support-intro ua-text">Вас вітає команда V-click! Тут ви можете надіслати пропозиції, побажання або скарги щодо користування нашим застосунком.</p>
-  <p class="support-intro en-text" style="display:none">You are greeted by the V-click team! Here you can send suggestions, wishes, or complaints regarding the use of our application.</p>
-  <div id="support-form-wrap">
-    <div class="form-group"><label class="form-label ua-text">Ваше ім'я</label><label class="form-label en-text" style="display:none">Your name</label><input class="form-input" type="text" id="f-name"></div>
-    <div class="form-group"><label class="form-label ua-text">Email для відповіді</label><label class="form-label en-text" style="display:none">Reply email</label><input class="form-input" type="email" id="f-email"></div>
-    <div class="form-group"><label class="form-label ua-text">Тема</label><label class="form-label en-text" style="display:none">Subject</label><input class="form-input" type="text" id="f-subject"></div>
-    <div class="form-group"><label class="form-label ua-text">Повідомлення</label><label class="form-label en-text" style="display:none">Message</label><textarea class="form-textarea" id="f-message"></textarea></div>
-    <button class="form-submit"><span class="ua-text">Надіслати повідомлення</span><span class="en-text" style="display:none">Send message</span></button>
-    <div class="support-alt"><span class="ua-text">Або напишіть напряму: </span><span class="en-text" style="display:none">Or write directly: </span><a href="mailto:support@v-click.app">support@v-click.app</a></div>
+  <p class="support-intro ua-text">Пишіть, якщо щось не працює, є питання про підписку або ідея, що додати. Листи читає людина, яка робить Виклик, і відповідає зазвичай протягом доби.</p>
+  <p class="support-intro en-text" style="display:none">Write if something isn't working, you have a question about your subscription, or an idea for the app. Emails are read by the person who makes V-click, and you'll usually hear back within a day.</p>
+  <p class="support-tip ua-text">Якщо щось не працює, додайте скріншот: так швидше видно, що сталося.</p>
+  <p class="support-tip en-text" style="display:none">If something isn't working, attach a screenshot: it shows what happened faster.</p>
+  <a class="btn-primary" href="mailto:support@v-click.app?subject=V-click"><span class="ua-text">Написати листа</span><span class="en-text" style="display:none">Write an email</span></a>
+  <div class="support-address"><span class="ua-text">Адреса:</span><span class="en-text" style="display:none">Address:</span><a href="mailto:support@v-click.app?subject=V-click">support@v-click.app</a><button class="copy-btn" id="copy-btn" type="button"><span class="ua-text">Скопіювати</span><span class="en-text" style="display:none">Copy</span></button></div>
+  <div class="support-alt">
+    <p class="ua-text">Підпискою керує Apple. Скасувати чи змінити її можна <a href="https://apps.apple.com/account/subscriptions">тут</a>.</p>
+    <p class="en-text" style="display:none">Your subscription is managed by Apple. You can cancel or change it <a href="https://apps.apple.com/account/subscriptions">here</a>.</p>
+    <p class="ua-text">Повернення грошей теж через Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a></p>
+    <p class="en-text" style="display:none">Refunds also go through Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a></p>
   </div>
-  <div class="form-success" id="form-success" style="display:none"><div class="icon">✅</div><p class="ua-text">Дякуємо! Ми відповімо якнайшвидше.</p><p class="en-text" style="display:none">Thank you! We will get back to you as soon as possible.</p></div>
 </div>
 </div>
 <footer>
   <div class="footer-logo"><a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none"><svg style="width:28px;height:28px;" viewBox="127 27 255 250" fill="none"><path d="M355.83 52.85L252.16 213.902L185.22 118.03" stroke="#5aabab" stroke-width="32.175" stroke-linecap="round" stroke-linejoin="round"/><path d="M363.188 126.39 L363.188 235.068 Q363.188 263.25 335.013 263.25 L169.309 263.25 Q141.133 263.25 141.133 235.068 L141.133 69.1332 Q141.133 40.9497 169.309 40.9497 L300 40.9497" stroke="#3C3C3C" stroke-width="26.325" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="footer-logo-text">click</span></a></div>
   <div class="footer-links-legal"><a href="/privacy" class="ua-text" style="font-size:13px;color:var(--muted);text-decoration:none">Конфіденційність</a><a href="/privacy" class="en-text" style="font-size:13px;color:var(--muted);text-decoration:none;display:none">Privacy Policy</a><span style="font-size:13px;color:var(--border);margin:0 8px">·</span><a href="/terms" class="ua-text" style="font-size:13px;color:var(--muted);text-decoration:none">Умови використання</a><a href="/terms" class="en-text" style="font-size:13px;color:var(--muted);text-decoration:none;display:none">Terms of Use</a></div>
   <a href="mailto:support@v-click.app" style="font-size:13px;color:var(--muted);text-decoration:none;">support@v-click.app</a>
-  <div class="footer-copy">© 2025 Serhii Dobrozhanskyi</div>
+  <div class="footer-copy">© 2026 Serhii Dobrozhanskyi</div>
 </footer>
 <script>
 (function(){
@@ -177,19 +174,24 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
 </script>
 <script>
 (function(){
-  function submit(){
-    var name=document.getElementById('f-name').value.trim();
-    var email=document.getElementById('f-email').value.trim();
-    var msg=document.getElementById('f-message').value.trim();
-    var l=localStorage.getItem('vclick_lang')||'ua';
-    if(!name||!email||!msg){alert(l==='ua'?'Будь ласка, заповніть всі поля.':'Please fill in all fields.');return;}
-    var subj=document.getElementById('f-subject').value||'V-click Support';
-    window.location.href='mailto:support@v-click.app?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('Name: '+name+'\n\n'+msg);
-    document.getElementById('support-form-wrap').style.display='none';
-    document.getElementById('form-success').style.display='block';
+  var ADDR='support@v-click.app';
+  function copied(btn){
+    var ua=btn.querySelector('.ua-text'), en=btn.querySelector('.en-text');
+    ua.textContent='Скопійовано'; en.textContent='Copied';
+    setTimeout(function(){ua.textContent='Скопіювати'; en.textContent='Copy';},2000);
+  }
+  function fallback(btn){
+    var t=document.createElement('textarea'); t.value=ADDR; t.setAttribute('readonly','');
+    t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+    try{document.execCommand('copy'); copied(btn);}catch(e){}
+    document.body.removeChild(t);
   }
   document.addEventListener('DOMContentLoaded',function(){
-    var btn=document.querySelector('.form-submit'); if(btn)btn.addEventListener('click',submit);
+    var btn=document.getElementById('copy-btn'); if(!btn)return;
+    btn.addEventListener('click',function(){
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ADDR).then(function(){copied(btn);},function(){fallback(btn);});}
+      else fallback(btn);
+    });
   });
 })();
 </script>
