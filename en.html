@@ -56,12 +56,43 @@ h2{font-size:clamp(30px,4.2vw,46px);line-height:1.12}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding-top:56px;padding-bottom:64px}
 .motto{font-size:clamp(40px,4.1vw,55px);line-height:1.1}
 .lead{max-width:640px;margin-top:22px;font-size:19px;color:var(--soft);text-wrap:pretty}
-.get{display:flex;align-items:center;gap:28px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--teal);color:#fff;font-size:18px;font-weight:600;text-decoration:none}
-.btn:hover,.get-top:hover{background:#25686B}
-.fine{margin-top:12px;font-size:16px;color:var(--soft)}
-.qr{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.4;color:var(--soft)}
-.qr img{width:104px;height:104px;padding:6px;background:#fff;border-radius:16px}
+.get-top:hover{background:#25686B}
+
+.play{max-width:700px;margin-top:28px}
+.pitch .lead{margin-top:32px}
+.days{position:relative;display:flex;gap:8px}
+.days svg{display:block;width:46px;height:46px;flex:0 1 46px;min-width:0}
+/* сьогоднішній день можна відмітити, маленький чи великий: клітинка злітає, як у застосунку, і приносить цитату (скрипт унизу) */
+.today{position:relative;flex:0 1 46px;min-width:0;border:0;border-radius:13px;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.today::before{content:'';position:absolute;inset:-10px -4px}
+.today svg{width:100%}
+.today path{stroke-dasharray:1 2;stroke-dashoffset:1.1}
+.today.done rect{stroke:none}.today.done path{stroke-dashoffset:0;transition:stroke-dashoffset .2s}
+/* клітинка, напис і кнопка App Store: верх і низ на одній лінії; місця завжди на --lines рядків цитати, тож кнопка стоїть нерухомо */
+.won{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;margin-top:22px;--tile:158px;--gap:28px;--size:clamp(24px,2.1vw,26px);--lines:2;--btn:56px}
+.moment{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:var(--gap)}
+.moment>div{box-sizing:border-box;min-height:max(var(--tile),calc(var(--lines)*1.26*var(--size) + var(--btn) + 37px));padding-bottom:calc(var(--btn) + 15px)}
+.moment.gone{position:absolute;inset:0 0 auto;pointer-events:none}
+.store{position:absolute;left:calc(var(--tile) + var(--gap));bottom:0}
+.store img{display:block;width:auto;max-width:none;height:var(--btn)}
+.big{position:relative;z-index:2;width:var(--tile);height:var(--tile);border-radius:21%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.big i{position:absolute;inset:0;border-radius:21%;background:#FFFAF2;box-shadow:inset 0 0 0 var(--edge,3px) var(--ink)}
+.big i+i{background:#E78A94;box-shadow:0 22px 38px -16px rgba(92,58,44,.5),0 3px 8px rgba(92,58,44,.1);transform:scaleX(-1);opacity:0}
+.big svg{display:block;width:100%;height:100%}
+.big path{fill:none;stroke:#3D3A37;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+.big.still i{opacity:0}.big.still i+i{transform:none;opacity:1}
+.big.empty path{opacity:0;transition:opacity .15s}
+@media(hover:hover){.today:not(.done):hover path{stroke-dashoffset:0;opacity:.28}.big.empty:hover path{opacity:.2}}
+.big.call{animation:call 1.5s ease-out 3}
+@keyframes call{from{box-shadow:0 0 0 0 rgba(43,38,34,.3)}70%,to{box-shadow:0 0 0 15px rgba(43,38,34,0)}}
+.which{margin-top:-3px;font-size:14px;font-weight:700;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:#80525A}
+/* поки Oswald вантажиться, його місце тримає системний шрифт такої ж ширини: рядків стільки ж, кнопка не зрушить */
+@font-face{font-family:'Oswald wait';src:local('Arial'),local('Helvetica Neue'),local('Roboto');size-adjust:71%}
+.said{margin-top:6px;font:400 var(--size)/1.26 'Oswald','Oswald wait',var(--sans);text-transform:uppercase;text-wrap:balance}
+.qr{display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:15px;line-height:1.25;text-align:center;color:var(--soft)}
+.qr img{width:112px;height:112px;padding:6px;background:#fff;border-radius:16px}
+/* без скриптів відмічати нічого: лишаються ряд і кнопка */
+.won.plain .moment{display:none}.won.plain .store{position:static}
 
 .phone{--w:300px;display:block;flex:none;width:var(--w);margin:0 auto;padding:calc(var(--w)*.024);border-radius:calc(var(--w)*.16);background:#1D1E22;box-shadow:0 34px 60px -20px rgba(43,38,34,.4),0 10px 22px -10px rgba(43,38,34,.18)}
 .phone img{width:100%;height:auto;background:#F3EDE3;color:var(--ink);font-size:14px;border-radius:calc(var(--w)*.137)}
@@ -79,35 +110,6 @@ h2{font-size:clamp(30px,4.2vw,46px);line-height:1.12}
 .why .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 72px;align-items:start}
 .why h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08}
 .why .head{position:sticky;top:112px}
-.days{position:relative;display:flex;gap:8px;margin-top:32px}
-.days svg{display:block;width:46px;height:46px;flex:0 1 46px;min-width:0}
-/* сьогоднішню клітинку можна відмітити: вона злітає, як у застосунку, і приносить цитату (скрипт унизу) */
-.today{position:relative;flex:0 1 46px;min-width:0;border:0;border-radius:13px;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.today::before{content:'';position:absolute;inset:-10px -4px}
-.today svg{width:100%}
-.today path{stroke-dasharray:1 2;stroke-dashoffset:1.1}
-.today.done rect{stroke:none}.today.done path{stroke-dashoffset:0;transition:stroke-dashoffset .2s}
-@media(hover:hover){.today:not(.done):hover path{stroke-dashoffset:0;opacity:.28}}
-.today.call{animation:call 1.5s ease-out 3}
-@keyframes call{from{box-shadow:0 0 0 0 rgba(43,38,34,.3)}70%,to{box-shadow:0 0 0 13px rgba(43,38,34,0)}}
-.tap{margin-top:16px;font-size:17px;color:var(--soft)}
-/* текст стоїть унизу колонки, просто над кнопкою App Store; місця завжди на --lines рядків цитати, щоб нічого не стрибало */
-.won{position:relative;--tile:128px;--gap:24px;--size:clamp(24px,2.3vw,30px);--lines:3}
-.moment{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--gap)}
-.moment>span,.moment>div{margin-top:20px}
-.moment>div{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(var(--lines)*1.26*var(--size) + 90px);padding-bottom:65px}
-.store{position:absolute;left:calc(var(--tile) + var(--gap));bottom:0}
-.store[hidden]{display:none}
-.store img{display:block;width:auto;height:48px}
-.moment.gone{position:absolute;inset:0 0 auto;pointer-events:none}
-.big{position:relative;z-index:2;width:var(--tile);height:var(--tile)}
-.big i{position:absolute;inset:0;border-radius:21%;background:#FFFAF2;box-shadow:inset 0 0 0 5px var(--ink)}
-.big i+i{background:#E78A94;box-shadow:0 22px 38px -16px rgba(92,58,44,.5),0 3px 8px rgba(92,58,44,.1);transform:scaleX(-1);opacity:0}
-.big svg{display:block;width:100%;height:100%}
-.big path{fill:none;stroke:#3D3A37;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
-.big.still i{opacity:0}.big.still i+i{transform:none;opacity:1}
-.which{font-size:14px;font-weight:700;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:#80525A}
-.said{margin-top:6px;font:400 var(--size)/1.26 'Oswald',var(--sans);text-transform:uppercase;text-wrap:balance}
 .why .story{max-width:660px;font-size:20px;line-height:1.62;text-wrap:pretty}
 .why .story p+p{margin-top:20px}
 .why .story .sign{margin-top:28px;font-size:16px;color:var(--soft)}
@@ -132,16 +134,14 @@ footer .logo svg{width:26px;height:26px}
 footer .marks{flex-basis:100%;margin-top:6px;font-size:14px;line-height:1.5;color:#939CAA}
 
 @media(hover:none),(max-width:1000px){.qr{display:none}}
-@media(max-width:1000px){.top nav{display:none}.hero .phone{--w:260px}.cards,.guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.why .wrap{grid-template-columns:minmax(0,1fr)}.won{--lines:1}}
+@media(max-width:1000px){.top nav{display:none}.hero .phone{--w:260px}.cards,.guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.why .wrap{grid-template-columns:minmax(0,1fr)}.won{display:block}}
+@media(min-width:761px) and (max-width:900px){.won{--tile:120px;--gap:22px;--lines:3}}
 @media(max-width:760px){
 .top .wrap{height:60px;gap:0}
 .get-top{padding:0 18px}
 .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:52px}
 .lead{margin-top:16px;font-size:17px}
-.get{margin-top:24px}
-.get>div:first-child{flex:1}
-.btn{width:100%}
-.fine{text-align:center}
+.pitch .lead,.play{margin-top:24px}
 .hero .phone{--w:272px}
 .cards{display:flex;gap:12px;margin:28px calc(var(--gut)*-1) 0;padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none}
 .cards::-webkit-scrollbar{display:none}
@@ -149,9 +149,8 @@ footer .marks{flex-basis:100%;margin-top:6px;font-size:14px;line-height:1.5;colo
 .card h3{font-size:25px}
 .card .phone{--w:206px}
 .why .head{position:static}
-.days{gap:7px;margin-top:24px}
-.won{--tile:104px;--gap:18px;--size:24px;--lines:2}
-.moment>span,.moment>div{margin-top:16px}
+.days{gap:7px}
+.won{margin-top:18px;--tile:100px;--gap:22px;--size:24px;--lines:2}
 .why .story{font-size:18px}
 .guides-grid{display:block;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .guide-card{position:relative;padding:16px 46px 17px 18px;border:0;border-radius:0}
@@ -164,10 +163,14 @@ footer .marks{margin-top:14px}
 footer .copy{margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get-top{transition:none}}
-@media(min-width:1001px) and (max-width:1140px){.won{--tile:104px;--gap:18px}}
+@media(max-width:1140px){.qr{display:none}}
 @media(max-width:480px){.won{--lines:3}}
-@media(max-width:374px){.won{--size:22px}}
+@media(max-width:389px){.won{--size:22px}}
+@media(max-width:374px){.won{--btn:48px}}
+@media(max-width:340px){.won{--tile:84px;--gap:18px;--size:19px}}
+@media(max-width:760px) and (max-height:600px){.hero .wrap{padding-top:20px}.play{margin-top:16px}.won{margin-top:14px}}
 </style>
+<noscript><style>.moment{display:none}.won .store{position:static}</style></noscript>
 </head>
 <body class="first">
 <header class="top"><div class="wrap">
@@ -179,14 +182,30 @@ footer .copy{margin-top:10px}
 <p class="hint" id="lang-hint" hidden><a href="/" hreflang="uk" lang="uk">Українська версія →</a></p>
 <main>
 <section class="hero"><div class="wrap">
-  <div>
+  <div class="pitch">
     <h1 class="label">Challenge tracker for iPhone</h1>
     <p class="motto">One click.<br>One day.<br>One small win.</p>
-    <p class="lead">Pick a challenge and how many days it runs: 21&nbsp;days of meditation, 30&nbsp;days without sugar, 100&nbsp;days of running. Tap once a day and watch the calendar fill up. Already started? Add the days you’ve done.</p>
-    <div class="get">
-      <div><a class="btn" href="/a/web-home-en">Download on the App Store</a><p class="fine">Free to start.</p></div>
-      <div class="qr"><img src="/img/home/qr-en.svg" alt="QR code for V-click on the App Store" loading="lazy" width="104" height="104"><span>Or point your<br>iPhone camera</span></div>
+    <div class="play">
+      <div class="days" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2" stroke="#2B2622" stroke-width="2"/></svg></div>
+      <div class="won">
+        <div class="moment" role="status"><span class="big empty" aria-hidden="true"><i><svg viewBox="0 0 46 46"><path pathLength="1" d="M10.4 23.5l7.9 11 17.3-24.1"/></svg></i></span><div><p class="which">Day 7</p><p class="said">Check off today.</p></div></div>
+        <a class="store" href="/a/web-home-en"><img src="/img/app-store-en.svg" width="168" height="56" alt="Download on the App Store"></a>
+        <div class="qr"><img src="/img/home/qr-en.svg" alt="QR code for V-click on the App Store" loading="lazy" width="112" height="112"><span>Or point your<br>iPhone camera</span></div>
+      </div>
     </div>
+    <p class="lead">Pick a challenge and how many days it runs: 21&nbsp;days of meditation, 30&nbsp;days without sugar, 100&nbsp;days of running. Tap once a day and watch the calendar fill up. Already started? Add the days you’ve done. Free&nbsp;to&nbsp;start.</p>
+    <ul class="quotes" hidden>
+      <li>Procrastination left the chat.</li>
+      <li>Laziness tried to negotiate. You don’t negotiate.</li>
+      <li>Somebody get this person a trophy.</li>
+      <li>Careful. This is starting to look like a habit.</li>
+      <li>Not all heroes wear capes. Some just show up every day.</li>
+      <li>Procrastination is hiding under the couch. Leave it there.</li>
+      <li>Plot twist: you’re actually sticking with it.</li>
+      <li>Your inner critic is speechless. Enjoy the quiet.</li>
+      <li>This is the part of the movie where the music kicks in.</li>
+      <li>Laziness didn’t even have time to come up with an excuse.</li>
+    </ul>
   </div>
   <span class="phone"><img src="/img/home/kalendar-en.webp" width="640" height="1387" fetchpriority="high" alt="The Running challenge screen: 75 of 100 days, every finished day is checked off in the calendar"></span>
 </div></section>
@@ -208,32 +227,12 @@ footer .copy{margin-top:10px}
   <div class="head">
     <p class="label">Why V-click</p>
     <h2>More than just a challenge tracker</h2>
-    <div class="days" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2"/><path d="M14.5 24.3l5.6 6.2 11.6-14" stroke="#4A443E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 46 46" fill="none"><rect x="1" y="1" width="44" height="44" rx="12" fill="#FFFAF2" stroke="#2B2622" stroke-width="2"/></svg></div>
-    <p class="tap" hidden>Check off today.</p>
-    <div class="won">
-      <div class="moment" role="status"></div>
-      <a class="store" href="/a/web-home-en" hidden><img src="/img/app-store-en.svg" width="144" height="48" alt="Download on the App Store"></a>
-    </div>
-    <ul class="quotes" hidden>
-      <li>Procrastination left the chat.</li>
-      <li>Laziness tried to negotiate. You don’t negotiate.</li>
-      <li>Somebody get this person a trophy.</li>
-      <li>Careful. This is starting to look like a habit.</li>
-      <li>Not all heroes wear capes. Some just show up every day.</li>
-      <li>Procrastination is hiding under the couch. Leave it there.</li>
-      <li>Plot twist: you’re actually sticking with it.</li>
-      <li>Your inner critic is speechless. Enjoy the quiet.</li>
-      <li>This is the part of the movie where the music kicks in.</li>
-      <li>Laziness didn’t even have time to come up with an excuse.</li>
-    </ul>
   </div>
   <div class="story">
-    <p>I want to help people get past their own limits and beliefs when they’re struggling. So they don’t give up, and keep trying until it works out.</p>
-    <p>I know what that’s like, because I’ve been there. Many times I started 100&nbsp;days of qigong in a row and didn’t make it to the end. Once I got to 56&nbsp;days, another time to&nbsp;78. I missed a day and started over. Sometimes the next day, sometimes a couple of weeks later, sometimes a couple of years later.</p>
-    <p>And when I finally made it, I saw that those moments were the valuable part. They make you tougher: you keep going again and again, no matter what. It helps me now, at work and in the rest of my life.</p>
-    <p>V-click is just a tool for building that ability in yourself.</p>
-    <p>And the goal of V-click is to help you do it.</p>
-    <p>You have to walk this path yourself. But I want you to feel that you’re not alone, that we’re here and really do know what it’s like.</p>
+    <p>It matters to me that you don’t give up when something isn’t working out and you start thinking it’s just not for you. I want you to try again, and again, until it works.</p>
+    <p>I know what that’s like, because I’ve been there. For example, I wanted to do 100&nbsp;days of qigong in a row, started many times and never made it to the end. Once I got to 56&nbsp;days, another time to&nbsp;78. You miss a day, and it’s back to day one. Sometimes I started over the next day, sometimes a couple of weeks later, and sometimes it took me a couple of years.</p>
+    <p>And then I finally got to&nbsp;100. That’s when I saw how much I’d gained from all those times it didn’t work out. They make you tougher, because you keep going again and again, no matter what. It helps me now, at work and in life in general.</p>
+    <p>That’s why I’m building V-click: to help you in moments like these. Only you can walk this path, but I don’t want you to feel alone. So if it didn’t work out, try again. We’re here, and we really do know what it’s like.</p>
     <p class="sign">Serhii, founder of V-click</p>
   </div>
 </div></section>
@@ -280,14 +279,14 @@ footer .copy{margin-top:10px}
   var hint=document.getElementById('lang-hint');
   if(hint&&uk!==(page==='uk'))hint.hidden=false;
   // кнопка вгорі зʼявляється, коли велика кнопка вийшла з екрана
-  var big=document.querySelector('.btn');
+  var big=document.querySelector('.store');
   if(big&&'IntersectionObserver' in window)new IntersectionObserver(function(e){document.body.classList.toggle('first',e[0].isIntersecting);}).observe(big);
 })();
-// Клітинка дня в розділі «Навіщо Виклик»: клік, політ і цитата, як у застосунку. Кожен клік — наступний день.
+// Клітинка дня під лозунгом: клік, політ і цитата, як у застосунку. Кожен клік — наступний день.
 (function(){
-  var head=document.querySelector('.why .head'),row=head.querySelector('.days'),box=head.querySelector('.moment'),tap=head.querySelector('.tap'),store=head.querySelector('.store');
+  var head=document.querySelector('.pitch'),row=head.querySelector('.days'),won=head.querySelector('.won'),box=won.querySelector('.moment');
   var quotes=[].map.call(head.querySelectorAll('.quotes li'),function(li){return li.textContent;});
-  if(!row.animate||!quotes.length)return;
+  if(!row.animate||!quotes.length){won.classList.add('plain');return;}
   var uk=document.documentElement.lang==='uk',day=7,busy=false,calm=matchMedia('(prefers-reduced-motion: reduce)');
   var ease='cubic-bezier(.2,.8,.2,1)';
 
@@ -299,16 +298,17 @@ footer .copy{margin-top:10px}
   row.removeAttribute('aria-hidden');
   [].forEach.call(row.querySelectorAll('svg'),function(s){s.setAttribute('aria-hidden','true');});
   function name(){btn.setAttribute('aria-label',uk?'Відмітити день '+day:'Check off day '+day);}
-  name();tap.hidden=false;
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){btn.classList.add('call');o.disconnect();}},{threshold:1}).observe(btn);
+  name();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){e[0].target.classList.add('call');o.disconnect();}},{threshold:1}).observe(box.firstElementChild);
 
   function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
   function run(el,frames,o){o.fill=o.fill||'backwards';return el.animate(frames,o);}
 
-  // політ: підскок над рядом, переворот кольоровою стороною, удар об місце
-  function fly(big){
-    var a=btn.getBoundingClientRect(),b=big.getBoundingClientRect(),n=36,f=[],k,t;
-    var x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2,s=Math.min(a.width,a.height)*.957/b.width,up=Math.max(90,Math.min(170,innerHeight*.17));
+  // політ від натиснутої клітинки (a — її місце): підскок, переворот кольоровою стороною, удар об місце
+  function fly(big,a){
+    var b=big.getBoundingClientRect(),n=36,f=[],k,t,here=a.width>b.width*.9;
+    var x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2,s=here?1:Math.min(a.width,a.height)*.957/b.width,up=Math.max(90,Math.min(170,innerHeight*.17));
+    big.style.setProperty('--edge',here?'3px':'5px');
     for(k=0;k<=n;k++){
       t=k/n;
       var go=1-Math.pow(1-t,1.7),turn=Math.min(1,Math.max(0,(t-.1)/.72));turn=turn*turn*(3-2*turn);
@@ -337,26 +337,20 @@ footer .copy{margin-top:10px}
     });
   }
 
-  btn.addEventListener('click',function(){
+  function check(from){
     if(busy)return;busy=true;
-    var was=box.offsetHeight+(tap.hidden?0:box.getBoundingClientRect().top-row.getBoundingClientRect().bottom),old=box.firstChild&&box.cloneNode(true),q=quotes[(day-7)%quotes.length],still=calm.matches;
-    btn.classList.remove('call');tap.hidden=true;
+    var start=from.getBoundingClientRect(),old=box.cloneNode(true),still=calm.matches;
     box.innerHTML='<span class="big'+(still?' still':'')+'" aria-hidden="true"><i></i><i><svg viewBox="0 0 46 46"><path pathLength="1" d="M10.4 23.5l7.9 11 17.3-24.1"/></svg></i></span><div><p class="which"></p><p class="said"></p></div>';
     box.querySelector('.which').textContent=(uk?'День ':'Day ')+day;
-    box.querySelector('.said').textContent=q;
-    var big=box.firstChild,said=box.lastChild,now=box.offsetHeight;
-    btn.classList.add('done');
-    if(old&&!still){
-      old.className='moment gone';old.removeAttribute('role');old.setAttribute('aria-hidden','true');box.appendChild(old);
-      run(old,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.94)'}],{duration:220,easing:'ease-in',fill:'forwards'}).finished.then(function(){old.remove();});
-    }
-    day++;
-    if(store.hidden){store.hidden=false;if(!still)run(store,[{visibility:'hidden'},{visibility:'hidden'}],{duration:1300});}   // приходить після цитати; рухати офіційну кнопку Apple не дозволяє
-    if(still){run(box,[{opacity:0},{opacity:1}],{duration:300});wait(700).then(function(){btn.className='today';name();busy=false;});return;}
-    var low=box.getBoundingClientRect().bottom+24-innerHeight;
-    if(was!==now)run(box,[{height:was+'px'},{height:now+'px'}],{duration:420,easing:ease});
+    box.querySelector('.said').textContent=quotes[(day-7)%quotes.length];
+    var big=box.firstChild,said=box.lastChild,low=won.getBoundingClientRect().bottom+24-innerHeight;
+    btn.classList.add('done');day++;
+    if(still){if(low>0)scrollBy(0,low);run(box,[{opacity:0},{opacity:1}],{duration:300});wait(700).then(function(){btn.className='today';name();busy=false;});return;}
+    old.className='moment gone';old.removeAttribute('role');old.setAttribute('aria-hidden','true');box.appendChild(old);
+    if(from!==btn)old.firstElementChild.style.visibility='hidden';   // велика порожня клітинка злітає сама
+    run(old,[{opacity:1},{opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'}).finished.then(function(){old.remove();});
     if(low>0)scrollBy({top:low,behavior:'smooth'});
-    var flight=fly(big);
+    var flight=fly(big,start);
     flight[0].finished.then(function(){big.classList.add('still');flight.forEach(function(a){a.cancel();});});
     // від удару клітинки в ряду підскакують хвилею
     [].forEach.call(row.children,function(el,i){run(el,[{transform:'none'},{transform:'translateY(-8px)',easing:'ease-in'},{transform:'none'}],{duration:250,delay:835+i*28,easing:'ease-out'});});
@@ -364,7 +358,9 @@ footer .copy{margin-top:10px}
     run(said.firstChild,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:860,easing:ease});
     run(said.lastChild,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:480,delay:930,easing:ease});
     wait(1320).then(next).then(function(){name();busy=false;});
-  });
+  }
+  btn.addEventListener('click',function(e){if(e.detail)btn.blur();check(btn);});   // після мишки рамка фокуса зайва, для клавіатури лишається
+  box.addEventListener('click',function(e){if(e.target.closest('.big'))check(day===7?box.firstElementChild:btn);});
 })();
 </script>
 </body>
